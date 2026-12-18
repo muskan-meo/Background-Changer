@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap');
+
+:root {
+    --ink: #17171c;
+    --paper: #fffdf7;
+    --font: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    background-color: #f4afff;
+    font-family: var(--font);
+    color: var(--ink);
+    text-align: center;
+    transition: background-color 0.6s ease;
+}
+
+/* The heading keeps a dark outline so it stays readable on any background colour */
+h1 {
+    margin: 0;
+    max-width: 14ch;
+    font-size: clamp(3rem, 12vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+    -webkit-text-stroke: 0.06em var(--ink);
+    paint-order: stroke fill;
+    transition: color 0.4s ease;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+button {
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 0.85em 1.6em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+}
+
+button:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    h1,
+    button {
+        transition: none;
+    }
+}
